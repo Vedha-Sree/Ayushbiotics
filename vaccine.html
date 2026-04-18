@@ -1,0 +1,2398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vaccine Intelligence - Ayushbiotics</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Nunito:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --emerald-green: #3A7D44;
+            --dark-herbal: #1E2D24;
+            --herbal-mint: #CFEAD9;
+            --warm-sand: #E7D9C4;
+            --soft-white: #F4F9F6;
+            --card-shadow: #D9D9D9;
+            --mild-gold: #BFA66B;
+            --completed-green: #4CAF50;
+            --upcoming-blue: #2196F3;
+            --due-orange: #FF9800;
+            --warning-red: #f44336;
+            --vibrant-teal: #20B2AA;
+            --deep-purple: #6A5ACD;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Nunito', sans-serif;
+            color: var(--dark-herbal);
+            background-color: var(--soft-white);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 600;
+            line-height: 1.2;
+        }
+
+        /* Header */
+        .vaccine-header {
+            background: linear-gradient(135deg, var(--herbal-mint) 0%, #e8f5ee 100%);
+            padding: 30px 0 60px;
+            border-bottom: 1px solid var(--warm-sand);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 40px;
+        }
+
+        .back-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--emerald-green);
+            text-decoration: none;
+            font-weight: 600;
+            padding: 10px 20px;
+            border-radius: 25px;
+            background: rgba(255, 255, 255, 0.9);
+            transition: all 0.3s ease;
+        }
+
+        .back-btn:hover {
+            background: white;
+            transform: translateX(-5px);
+        }
+
+        .user-menu {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .notification-bell {
+            position: relative;
+            cursor: pointer;
+            padding: 10px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.9);
+            transition: all 0.3s ease;
+        }
+
+        .notification-bell:hover {
+            background: white;
+        }
+
+        .notification-count {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background: var(--due-orange);
+            color: white;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.7rem;
+            font-weight: 600;
+        }
+
+        .user-name {
+            font-weight: 600;
+        }
+
+        .hero-section {
+            display: grid;
+            grid-template-columns: 1fr auto;
+            gap: 40px;
+            align-items: center;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: var(--emerald-green);
+            color: white;
+            padding: 8px 20px;
+            border-radius: 30px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 4px 10px rgba(58, 125, 68, 0.2);
+        }
+
+        .hero-content h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            color: var(--dark-herbal);
+        }
+
+        .hero-content h1 span {
+            color: var(--emerald-green);
+        }
+
+        .hero-content p {
+            font-size: 1.2rem;
+            opacity: 0.8;
+        }
+
+        .hero-visual {
+            position: relative;
+        }
+
+        .floating-icon {
+            width: 120px;
+            height: 120px;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            color: var(--emerald-green);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+
+        /* Stats Section */
+        .stats-section {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: white;
+            border-radius: 16px;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            border: 1px solid var(--herbal-mint);
+            transition: all 0.3s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+        }
+
+        .stat-icon {
+            width: 50px;
+            height: 50px;
+            background: var(--herbal-mint);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 15px;
+            color: var(--emerald-green);
+            font-size: 1.2rem;
+        }
+
+        .stat-number {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 5px;
+            color: var(--dark-herbal);
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            color: var(--dark-herbal);
+            opacity: 0.8;
+        }
+
+        /* Main Content */
+        .vaccine-main {
+            margin-top: -40px;
+            position: relative;
+            padding-bottom: 60px;
+        }
+
+        /* Sections */
+        section {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            border: 1px solid var(--herbal-mint);
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 25px;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .section-header h2 {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--dark-herbal);
+        }
+
+        .section-header p {
+            color: var(--dark-herbal);
+            opacity: 0.8;
+            width: 100%;
+            margin-top: 5px;
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 12px;
+        }
+
+        /* Profile Card */
+        .profile-card {
+            background: var(--soft-white);
+            padding: 25px;
+            border-radius: 16px;
+            border: 1px solid var(--herbal-mint);
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 25px;
+        }
+
+        .input-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .input-group label {
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: var(--dark-herbal);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .input-group input,
+        .input-group select,
+        .input-group textarea {
+            padding: 12px 16px;
+            border: 2px solid var(--herbal-mint);
+            border-radius: 10px;
+            font-family: 'Nunito', sans-serif;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            background: white;
+        }
+
+        .input-group input:focus,
+        .input-group select:focus,
+        .input-group textarea:focus {
+            outline: none;
+            border-color: var(--emerald-green);
+            box-shadow: 0 0 0 3px rgba(58, 125, 68, 0.1);
+        }
+
+        /* Buttons */
+        .btn-primary {
+            background: var(--emerald-green);
+            color: white;
+            border: none;
+            padding: 14px 24px;
+            border-radius: 10px;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 4px 15px rgba(58, 125, 68, 0.3);
+        }
+
+        .btn-primary:hover {
+            background: #2a6b32;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(58, 125, 68, 0.4);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--emerald-green);
+            border: 2px solid var(--emerald-green);
+            padding: 12px 20px;
+            border-radius: 10px;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-secondary:hover {
+            background: rgba(58, 125, 68, 0.1);
+            transform: translateY(-2px);
+        }
+
+        .btn-tertiary {
+            background: var(--vibrant-teal);
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 10px;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-tertiary:hover {
+            background: #1a9c96;
+            transform: translateY(-2px);
+        }
+
+        /* Recommendations Grid */
+        .recommendations-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 20px;
+        }
+
+        .vaccine-card {
+            background: var(--soft-white);
+            border: 1px solid var(--herbal-mint);
+            border-radius: 12px;
+            padding: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .vaccine-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+            border-color: var(--emerald-green);
+        }
+
+        .vaccine-card-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+
+        .vaccine-icon {
+            width: 40px;
+            height: 40px;
+            background: var(--herbal-mint);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--emerald-green);
+        }
+
+        .vaccine-title {
+            font-weight: 600;
+            color: var(--dark-herbal);
+        }
+
+        .vaccine-meta {
+            display: flex;
+            gap: 12px;
+            font-size: 0.8rem;
+            color: var(--dark-herbal);
+            opacity: 0.7;
+            margin-bottom: 8px;
+        }
+
+        .vaccine-description {
+            color: var(--dark-herbal);
+            font-size: 0.9rem;
+            line-height: 1.4;
+        }
+
+        .vaccine-priority {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 0.7rem;
+            font-weight: 600;
+        }
+
+        .priority-high {
+            background: rgba(244, 67, 54, 0.1);
+            color: var(--warning-red);
+        }
+
+        .priority-medium {
+            background: rgba(255, 152, 0, 0.1);
+            color: var(--due-orange);
+        }
+
+        .priority-low {
+            background: rgba(76, 175, 80, 0.1);
+            color: var(--completed-green);
+        }
+
+        /* Tabs */
+        .schedule-tabs {
+            display: flex;
+            gap: 4px;
+            background: var(--soft-white);
+            padding: 4px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            border: 1px solid var(--herbal-mint);
+        }
+
+        .tab-btn {
+            flex: 1;
+            padding: 12px 16px;
+            border: none;
+            background: transparent;
+            border-radius: 8px;
+            cursor: pointer;
+            font-family: 'Nunito', sans-serif;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            color: var(--dark-herbal);
+        }
+
+        .tab-btn.active {
+            background: var(--emerald-green);
+            color: white;
+            box-shadow: 0 2px 8px rgba(58, 125, 68, 0.3);
+        }
+
+        /* Vaccine List */
+        .vaccine-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .vaccine-item {
+            background: var(--soft-white);
+            border: 1px solid var(--herbal-mint);
+            border-radius: 12px;
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.3s ease;
+        }
+
+        .vaccine-item:hover {
+            border-color: var(--emerald-green);
+            transform: translateX(4px);
+        }
+
+        .vaccine-info h4 {
+            font-weight: 600;
+            margin-bottom: 4px;
+            color: var(--dark-herbal);
+        }
+
+        .vaccine-details {
+            display: flex;
+            gap: 16px;
+            font-size: 0.9rem;
+            color: var(--dark-herbal);
+            opacity: 0.8;
+        }
+
+        .vaccine-status {
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .status-upcoming {
+            background: rgba(33, 150, 243, 0.1);
+            color: var(--upcoming-blue);
+        }
+
+        .status-completed {
+            background: rgba(76, 175, 80, 0.1);
+            color: var(--completed-green);
+        }
+
+        .status-due {
+            background: rgba(255, 152, 0, 0.1);
+            color: var(--due-orange);
+        }
+
+        .status-overdue {
+            background: rgba(244, 67, 54, 0.1);
+            color: var(--warning-red);
+        }
+
+        /* Empty State */
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: var(--dark-herbal);
+            opacity: 0.7;
+        }
+
+        .empty-icon {
+            font-size: 4rem;
+            color: var(--herbal-mint);
+            margin-bottom: 20px;
+        }
+
+        .empty-state h3 {
+            margin-bottom: 8px;
+        }
+
+        /* Calendar */
+        .calendar {
+            background: white;
+            border-radius: 12px;
+            border: 1px solid var(--herbal-mint);
+            padding: 20px;
+        }
+
+        .calendar-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .calendar-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 8px;
+        }
+
+        .calendar-day {
+            aspect-ratio: 1;
+            padding: 10px;
+            border: 2px solid var(--soft-white);
+            border-radius: 8px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .calendar-day:hover {
+            border-color: var(--herbal-mint);
+        }
+
+        .calendar-day.has-vaccine {
+            background: rgba(58, 125, 68, 0.1);
+            border-color: var(--emerald-green);
+        }
+
+        .calendar-day.has-vaccine::after {
+            content: '';
+            position: absolute;
+            bottom: 5px;
+            width: 6px;
+            height: 6px;
+            background: var(--emerald-green);
+            border-radius: 50%;
+        }
+
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            max-width: 500px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+            animation: modalSlideIn 0.3s ease;
+        }
+
+        .modal-content.large {
+            max-width: 800px;
+        }
+
+        @keyframes modalSlideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid var(--herbal-mint);
+        }
+
+        .modal-header h2 {
+            color: var(--dark-herbal);
+        }
+
+        .close-btn {
+            background: none;
+            border: none;
+            font-size: 1.2rem;
+            color: var(--dark-herbal);
+            cursor: pointer;
+            padding: 5px;
+            transition: color 0.3s ease;
+        }
+
+        .close-btn:hover {
+            color: var(--emerald-green);
+        }
+
+        /* Vaccine Detail Styles */
+        .vaccine-detail-content {
+            max-height: 60vh;
+            overflow-y: auto;
+        }
+
+        .detail-section {
+            margin-bottom: 25px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid var(--herbal-mint);
+        }
+
+        .detail-section:last-child {
+            border-bottom: none;
+        }
+
+        .detail-section h4 {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 15px;
+            color: var(--dark-herbal);
+        }
+
+        .detail-grid {
+            display: grid;
+            gap: 15px;
+        }
+
+        .detail-item label {
+            font-weight: 600;
+            color: var(--dark-herbal);
+            margin-bottom: 4px;
+            display: block;
+        }
+
+        .detail-item p {
+            color: var(--dark-herbal);
+            opacity: 0.8;
+            line-height: 1.5;
+        }
+
+        .benefits-list,
+        .effects-list,
+        .steps-list {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .benefit-item,
+        .effect-item,
+        .step-item {
+            padding: 8px 12px;
+            background: var(--soft-white);
+            border-radius: 8px;
+            font-size: 0.9rem;
+            border-left: 3px solid var(--emerald-green);
+        }
+
+        .side-effects-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .side-effect-category h5 {
+            margin-bottom: 12px;
+            color: var(--dark-herbal);
+            padding-bottom: 5px;
+            border-bottom: 2px solid var(--herbal-mint);
+        }
+
+        .modal-actions {
+            display: flex;
+            gap: 12px;
+            justify-content: flex-end;
+            margin-top: 25px;
+            padding-top: 20px;
+            border-top: 1px solid var(--herbal-mint);
+        }
+
+        /* Reminder Settings */
+        .reminder-settings {
+            margin-bottom: 25px;
+        }
+
+        .setting-group {
+            margin-bottom: 25px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid var(--herbal-mint);
+        }
+
+        .setting-group:last-child {
+            border-bottom: none;
+        }
+
+        .setting-group h4 {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 15px;
+            color: var(--dark-herbal);
+        }
+
+        .time-options,
+        .notification-options {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .time-option,
+        .notification-option {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            cursor: pointer;
+            padding: 8px 12px;
+            border-radius: 8px;
+            transition: background 0.3s ease;
+        }
+
+        .time-option:hover,
+        .notification-option:hover {
+            background: var(--soft-white);
+        }
+
+        .time-option input,
+        .notification-option input {
+            display: none;
+        }
+
+        .radio-custom {
+            width: 18px;
+            height: 18px;
+            border: 2px solid var(--herbal-mint);
+            border-radius: 50%;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        .time-option input:checked + .radio-custom {
+            border-color: var(--emerald-green);
+        }
+
+        .time-option input:checked + .radio-custom::after {
+            content: '';
+            width: 8px;
+            height: 8px;
+            background: var(--emerald-green);
+            border-radius: 50%;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        .checkmark {
+            width: 18px;
+            height: 18px;
+            border: 2px solid var(--herbal-mint);
+            border-radius: 4px;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        .notification-option input:checked + .checkmark {
+            background: var(--emerald-green);
+            border-color: var(--emerald-green);
+        }
+
+        .notification-option input:checked + .checkmark::after {
+            content: '✓';
+            color: white;
+            font-size: 12px;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        /* Custom Vaccine Form */
+        .custom-vaccine-form {
+            background: var(--soft-white);
+            padding: 25px;
+            border-radius: 16px;
+            border: 1px solid var(--herbal-mint);
+            margin-bottom: 25px;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .form-full-width {
+            grid-column: 1 / -1;
+        }
+
+        /* Progress Bar */
+        .progress-container {
+            margin-bottom: 25px;
+        }
+
+        .progress-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+        }
+
+        .progress-bar {
+            height: 10px;
+            background: var(--herbal-mint);
+            border-radius: 5px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: var(--emerald-green);
+            border-radius: 5px;
+            transition: width 0.5s ease;
+        }
+
+        /* Notification Styles */
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: white;
+            padding: 15px 20px;
+            border-radius: 10px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+            border-left: 4px solid #3A7D44;
+            z-index: 10000;
+            max-width: 400px;
+            animation: slideInRight 0.3s ease;
+        }
+
+        .notification.error { border-left-color: #f44336; }
+        .notification.success { border-left-color: #4CAF50; }
+        .notification.warning { border-left-color: #FF9800; }
+
+        @keyframes slideInRight {
+            from { transform: translateX(100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .hero-section {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+            
+            .recommendations-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .section-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .header-actions {
+                width: 100%;
+                justify-content: flex-start;
+            }
+            
+            .side-effects-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .modal-content {
+                margin: 20px;
+                padding: 20px;
+            }
+            
+            .modal-actions {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="vaccine-header">
+        <div class="container">
+            <div class="header-nav">
+                <a href="../auth/dashboard.html" class="back-btn">
+                    <i class="fas fa-arrow-left"></i>
+                    Back to Dashboard
+                </a>
+                <div class="user-menu">
+                    <div class="notification-bell" id="notificationBell">
+                        <i class="fas fa-bell"></i>
+                        <span class="notification-count" id="notificationCount">0</span>
+                    </div>
+                    <span class="user-name" id="userName">User</span>
+                </div>
+            </div>
+            
+            <div class="hero-section">
+                <div class="hero-content">
+                    <div class="hero-badge">
+                        <i class="fas fa-syringe"></i> AI-Powered Vaccine Intelligence
+                    </div>
+                    <h1>Stay Protected with <span>Smart Vaccine</span> Tracking</h1>
+                    <p>Personalized vaccine recommendations based on your health profile with intelligent reminders</p>
+                </div>
+                <div class="hero-visual">
+                    <div class="floating-icon">
+                        <i class="fas fa-shield-virus"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="vaccine-main">
+        <div class="container">
+            <!-- Stats Section -->
+            <div class="stats-section">
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-syringe"></i>
+                    </div>
+                    <div class="stat-number" id="totalVaccines">0</div>
+                    <div class="stat-label">Total Vaccines</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                    <div class="stat-number" id="completedVaccines">0</div>
+                    <div class="stat-label">Completed</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-calendar-day"></i>
+                    </div>
+                    <div class="stat-number" id="upcomingVaccines">0</div>
+                    <div class="stat-label">Upcoming</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-exclamation-triangle"></i>
+                    </div>
+                    <div class="stat-number" id="dueVaccines">0</div>
+                    <div class="stat-label">Due Soon</div>
+                </div>
+            </div>
+
+            <!-- Health Profile Section -->
+            <section class="profile-section">
+                <div class="section-header">
+                    <h2><i class="fas fa-user-circle"></i> Your Health Profile</h2>
+                    <p>Complete your profile for personalized vaccine recommendations</p>
+                </div>
+                <div class="profile-card">
+                    <div class="form-grid">
+                        <div class="input-group">
+                            <label for="userAge"><i class="fas fa-birthday-cake"></i> Age (Years)</label>
+                            <input type="number" id="userAge" placeholder="Enter your age" min="0" max="120">
+                        </div>
+                        <div class="input-group">
+                            <label for="userGender"><i class="fas fa-venus-mars"></i> Gender</label>
+                            <select id="userGender">
+                                <option value="">Select Gender</option>
+                                <option value="male">Male</option>
+                                <option value="female">Female</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                        <div class="input-group">
+                            <label for="userState"><i class="fas fa-map-marker-alt"></i> State/Region</label>
+                            <select id="userState">
+                                <option value="">Select State</option>
+                                <option value="Assam">Assam</option>
+                                <option value="Bihar">Bihar</option>
+                                <option value="Haryana">Haryana</option>
+                                <option value="Himachal Pradesh">Himachal Pradesh</option>
+                                <option value="Madhya Pradesh">Madhya Pradesh</option>
+                                <option value="Rajasthan">Rajasthan</option>
+                                <option value="Uttar Pradesh">Uttar Pradesh</option>
+                                <option value="Other">Other State</option>
+                            </select>
+                        </div>
+                        <div class="input-group">
+                            <label for="userEmail"><i class="fas fa-envelope"></i> Email for Reminders</label>
+                            <input type="email" id="userEmail" placeholder="your@email.com">
+                        </div>
+                        <div class="input-group">
+                            <label for="userConditions"><i class="fas fa-heartbeat"></i> Health Conditions</label>
+                            <input type="text" id="userConditions" placeholder="e.g., Diabetes, Asthma, Pregnancy">
+                        </div>
+                        <div class="input-group">
+                            <label for="userPregnancy"><i class="fas fa-baby"></i> Pregnancy Status</label>
+                            <select id="userPregnancy">
+                                <option value="no">Not Pregnant</option>
+                                <option value="first">First Trimester</option>
+                                <option value="second">Second Trimester</option>
+                                <option value="third">Third Trimester</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="progress-container">
+                        <div class="progress-header">
+                            <span>Profile Completion</span>
+                            <span id="profileCompletion">0%</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="profileProgress" style="width: 0%"></div>
+                        </div>
+                    </div>
+                    <button class="btn-primary" id="getRecommendations">
+                        <i class="fas fa-robot"></i> Get AI Recommendations
+                    </button>
+                </div>
+            </section>
+
+            <!-- AI Recommendations Section -->
+            <section class="recommendations-section" id="recommendationsSection" style="display: none;">
+                <div class="section-header">
+                    <h2><i class="fas fa-stethoscope"></i> Recommended Vaccines</h2>
+                    <p>Personalized suggestions based on your health profile and government guidelines</p>
+                </div>
+                <div class="recommendations-grid" id="recommendationsGrid">
+                    <!-- Recommendations will be loaded here -->
+                </div>
+            </section>
+
+            <!-- My Vaccine Schedule -->
+            <section class="schedule-section">
+                <div class="section-header">
+                    <h2><i class="fas fa-calendar"></i> My Vaccine Schedule</h2>
+                    <div class="header-actions">
+                        <button class="btn-tertiary" id="addCustomVaccine">
+                            <i class="fas fa-plus"></i> Add Custom Vaccine
+                        </button>
+                        <button class="btn-secondary" id="viewCalendar">
+                            <i class="fas fa-calendar-alt"></i> View Calendar
+                        </button>
+                        <button class="btn-secondary" id="setReminders">
+                            <i class="fas fa-bell"></i> Notification Settings
+                        </button>
+                    </div>
+                </div>
+
+                <div class="schedule-tabs">
+                    <button class="tab-btn active" data-tab="upcoming">Upcoming</button>
+                    <button class="tab-btn" data-tab="completed">Completed</button>
+                    <button class="tab-btn" data-tab="due">Due This Year</button>
+                    <button class="tab-btn" data-tab="overdue">Overdue</button>
+                </div>
+
+                <div class="vaccine-list" id="vaccineList">
+                    <!-- Vaccines will be loaded here -->
+                </div>
+
+                <div class="empty-state" id="emptyState">
+                    <div class="empty-icon">
+                        <i class="fas fa-syringe"></i>
+                    </div>
+                    <h3>No vaccines scheduled yet</h3>
+                    <p>Get AI recommendations or add a custom vaccine to start your vaccine schedule</p>
+                </div>
+            </section>
+
+            <!-- Calendar Section -->
+            <section class="calendar-section" id="calendarSection" style="display: none;">
+                <div class="section-header">
+                    <h2><i class="fas fa-calendar-alt"></i> Vaccine Calendar</h2>
+                    <button class="btn-secondary" id="closeCalendar">
+                        <i class="fas fa-times"></i> Close Calendar
+                    </button>
+                </div>
+                <div class="calendar" id="vaccineCalendar">
+                    <!-- Calendar will be generated here -->
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Vaccine Detail Modal -->
+    <div class="modal" id="vaccineDetailModal">
+        <div class="modal-content large">
+            <div class="modal-header">
+                <h2 id="detailVaccineName">Vaccine Details</h2>
+                <button class="close-btn" id="closeDetailModal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            
+            <div class="vaccine-detail-content">
+                <div class="detail-section">
+                    <h4><i class="fas fa-info-circle"></i> Overview</h4>
+                    <div class="detail-grid">
+                        <div class="detail-item">
+                            <label>Description</label>
+                            <p id="detailDescription"></p>
+                        </div>
+                        <div class="detail-item">
+                            <label>Recommended For</label>
+                            <p id="detailRecommendedFor"></p>
+                        </div>
+                        <div class="detail-item">
+                            <label>Schedule</label>
+                            <p id="detailSchedule"></p>
+                        </div>
+                        <div class="detail-item">
+                            <label>Priority</label>
+                            <p id="detailPriority"></p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="detail-section">
+                    <h4><i class="fas fa-shield-alt"></i> Benefits & Effectiveness</h4>
+                    <div id="detailBenefits" class="benefits-list"></div>
+                </div>
+
+                <div class="detail-section">
+                    <h4><i class="fas fa-exclamation-triangle"></i> Side Effects</h4>
+                    <div class="side-effects-grid">
+                        <div class="side-effect-category">
+                            <h5>Common (1-10%)</h5>
+                            <div id="commonSideEffects" class="effects-list"></div>
+                        </div>
+                        <div class="side-effect-category">
+                            <h5>Rare (&lt;1%)</h5>
+                            <div id="rareSideEffects" class="effects-list"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="detail-section">
+                    <h4><i class="fas fa-tasks"></i> Necessary Steps</h4>
+                    <div id="detailSteps" class="steps-list"></div>
+                </div>
+            </div>
+            
+            <div class="modal-actions">
+                <button class="btn-primary" id="addToSchedule">
+                    <i class="fas fa-plus"></i> Add to My Schedule
+                </button>
+                <button class="btn-secondary" id="setVaccineReminder">
+                    <i class="fas fa-bell"></i> Set Reminder
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Custom Vaccine Modal -->
+    <div class="modal" id="customVaccineModal">
+        <div class="modal-content large">
+            <div class="modal-header">
+                <h2><i class="fas fa-plus"></i> Add Custom Vaccine</h2>
+                <button class="close-btn" id="closeCustomModal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            
+            <div class="custom-vaccine-form">
+                <div class="form-row">
+                    <div class="input-group">
+                        <label for="customVaccineName"><i class="fas fa-syringe"></i> Vaccine Name</label>
+                        <input type="text" id="customVaccineName" placeholder="Enter vaccine name">
+                    </div>
+                    <div class="input-group">
+                        <label for="customVaccineDate"><i class="fas fa-calendar"></i> Scheduled Date</label>
+                        <input type="date" id="customVaccineDate">
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="input-group">
+                        <label for="customVaccineType"><i class="fas fa-tag"></i> Vaccine Type</label>
+                        <select id="customVaccineType">
+                            <option value="routine">Routine</option>
+                            <option value="travel">Travel</option>
+                            <option value="seasonal">Seasonal</option>
+                            <option value="special">Special Condition</option>
+                        </select>
+                    </div>
+                    <div class="input-group">
+                        <label for="customVaccinePriority"><i class="fas fa-flag"></i> Priority</label>
+                        <select id="customVaccinePriority">
+                            <option value="low">Low</option>
+                            <option value="medium">Medium</option>
+                            <option value="high">High</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="input-group form-full-width">
+                        <label for="customVaccineNotes"><i class="fas fa-sticky-note"></i> Notes</label>
+                        <textarea id="customVaccineNotes" rows="3" placeholder="Any additional notes about this vaccine"></textarea>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="modal-actions">
+                <button class="btn-primary" id="saveCustomVaccine">
+                    <i class="fas fa-save"></i> Save Vaccine
+                </button>
+                <button class="btn-secondary" id="cancelCustomVaccine">
+                    Cancel
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Reminder Settings Modal -->
+    <div class="modal" id="reminderSettingsModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2><i class="fas fa-bell"></i> Notification Settings</h2>
+                <button class="close-btn" id="closeReminderModal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="reminder-settings">
+                <div class="setting-group">
+                    <h4><i class="fas fa-clock"></i> Reminder Timing</h4>
+                    <div class="time-options">
+                        <label class="time-option">
+                            <input type="radio" name="reminderTime" value="1" checked>
+                            <span class="radio-custom"></span>
+                            <span>1 day before</span>
+                        </label>
+                        <label class="time-option">
+                            <input type="radio" name="reminderTime" value="3">
+                            <span class="radio-custom"></span>
+                            <span>3 days before</span>
+                        </label>
+                        <label class="time-option">
+                            <input type="radio" name="reminderTime" value="7">
+                            <span class="radio-custom"></span>
+                            <span>1 week before</span>
+                        </label>
+                    </div>
+                </div>
+                
+                <div class="setting-group">
+                    <h4><i class="fas fa-bell"></i> Notification Methods</h4>
+                    <div class="notification-options">
+                        <label class="notification-option">
+                            <input type="checkbox" id="emailReminders" checked>
+                            <span class="checkmark"></span>
+                            <span>Email Reminders</span>
+                        </label>
+                        <label class="notification-option">
+                            <input type="checkbox" id="browserReminders" checked>
+                            <span class="checkmark"></span>
+                            <span>Browser Notifications</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="setting-group">
+                    <h4><i class="fas fa-calendar-day"></i> Test Notification</h4>
+                    <button class="btn-secondary" id="testNotification">
+                        <i class="fas fa-bell"></i> Send Test Notification
+                    </button>
+                </div>
+            </div>
+            <div class="modal-actions">
+                <button class="btn-primary" id="saveReminderSettings">
+                    <i class="fas fa-save"></i> Save Settings
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        class VaccineTracker {
+            constructor() {
+                this.userVaccines = [];
+                this.userProfile = {};
+                this.vaccineDatabase = {
+                    // INFANT & CHILDHOOD VACCINES (National Immunization Schedule)
+                    "BCG (Bacillus Calmette Guerin)": {
+                        name: "BCG (Bacillus Calmette Guerin)",
+                        description: "Protection against Tuberculosis",
+                        recommendedFor: "All newborns at birth",
+                        schedule: "At birth or as early as possible till one year of age",
+                        priority: "high",
+                        category: "childhood",
+                        minAge: 0,
+                        maxAge: 1,
+                        benefits: [
+                            "70-80% effective against severe forms of childhood TB",
+                            "Protection against TB meningitis and miliary TB",
+                            "Long-lasting immunity"
+                        ],
+                        commonSideEffects: [
+                            "Small red bump at injection site (common)",
+                            "Mild swelling (common)",
+                            "Small ulcer that heals with tiny scar (normal)"
+                        ],
+                        rareSideEffects: [
+                            "Severe local reaction (rare)",
+                            "Swollen lymph nodes (rare)",
+                            "Abscess formation (very rare)"
+                        ],
+                        steps: [
+                            "Administer at birth or within first year",
+                            "Intra-dermal injection in left upper arm",
+                            "Monitor for normal healing process"
+                        ]
+                    },
+
+                    "Oral Polio Vaccine (OPV-0)": {
+                        name: "Oral Polio Vaccine (OPV-0)",
+                        description: "Protection against Poliomyelitis",
+                        recommendedFor: "All newborns",
+                        schedule: "At birth or within first 15 days",
+                        priority: "high",
+                        category: "childhood",
+                        minAge: 0,
+                        maxAge: 0.04, // 15 days
+                        benefits: [
+                            "99% effective against wild poliovirus",
+                            "Provides intestinal immunity",
+                            "Helps in global polio eradication"
+                        ],
+                        commonSideEffects: [
+                            "None significant (very safe)"
+                        ],
+                        rareSideEffects: [
+                            "Vaccine-associated paralytic polio (extremely rare: 1 in 2.7 million)"
+                        ],
+                        steps: [
+                            "Administer 2 drops orally at birth",
+                            "Complete OPV series at 6, 10, 14 weeks",
+                            "Follow with booster at 16-24 months"
+                        ]
+                    },
+
+                    "Hepatitis B Birth Dose": {
+                        name: "Hepatitis B Birth Dose",
+                        description: "Protection against Hepatitis B virus",
+                        recommendedFor: "All newborns",
+                        schedule: "At birth within 24 hours",
+                        priority: "high",
+                        category: "childhood",
+                        minAge: 0,
+                        maxAge: 0.04, // 1 day
+                        benefits: [
+                            "95% effective in preventing chronic Hepatitis B",
+                            "Prevents liver cirrhosis and cancer",
+                            "Protects against vertical transmission"
+                        ],
+                        commonSideEffects: [
+                            "Soreness at injection site (common)",
+                            "Mild fever (occasional)"
+                        ],
+                        rareSideEffects: [
+                            "Severe allergic reaction (very rare)"
+                        ],
+                        steps: [
+                            "Administer within 24 hours of birth",
+                            "Intramuscular injection in thigh",
+                            "Complete 3-dose series"
+                        ]
+                    },
+
+                    "Pentavalent (DPT-HepB-Hib)": {
+                        name: "Pentavalent Vaccine",
+                        description: "Combination vaccine protecting against Diphtheria, Pertussis, Tetanus, Hepatitis B, and Hib",
+                        recommendedFor: "Infants at 6, 10, 14 weeks",
+                        schedule: "3 doses at 6, 10, and 14 weeks",
+                        priority: "high",
+                        category: "childhood",
+                        minAge: 1.5, // 6 weeks
+                        maxAge: 14,
+                        benefits: [
+                            "95% protection against diphtheria",
+                            "85% protection against pertussis",
+                            "99% protection against tetanus",
+                            "95% protection against Hepatitis B",
+                            "Prevents Hib meningitis and pneumonia"
+                        ],
+                        commonSideEffects: [
+                            "Pain, redness, swelling at injection site (common)",
+                            "Fever (common)",
+                            "Fussiness (common)"
+                        ],
+                        rareSideEffects: [
+                            "High fever (>40.5°C) - rare",
+                            "Persistent crying >3 hours - rare",
+                            "Seizures - very rare"
+                        ],
+                        steps: [
+                            "Complete 3-dose series",
+                            "Monitor for fever post-vaccination",
+                            "Use paracetamol for fever if needed"
+                        ]
+                    },
+
+                    // ADULT & ADOLESCENT VACCINES
+                    "COVID-19 Booster": {
+                        name: "COVID-19 Booster",
+                        description: "Updated protection against current COVID-19 variants",
+                        recommendedFor: "Adults and adolescents 12+",
+                        schedule: "6-12 months after last dose or infection",
+                        priority: "high",
+                        category: "adult",
+                        minAge: 12,
+                        maxAge: 120,
+                        benefits: [
+                            "97% effective against severe disease",
+                            "Protection against current variants",
+                            "Reduces transmission risk"
+                        ],
+                        commonSideEffects: [
+                            "Pain at injection site (60%)",
+                            "Fatigue (45%)",
+                            "Headache (35%)",
+                            "Muscle pain (25%)"
+                        ],
+                        rareSideEffects: [
+                            "Severe allergic reaction (0.001%)",
+                            "Myocarditis in young males (0.005%)"
+                        ],
+                        steps: [
+                            "Consult with healthcare provider",
+                            "Schedule appointment 6 months after last dose",
+                            "Rest for 24 hours after vaccination",
+                            "Monitor for side effects for 3 days"
+                        ]
+                    },
+
+                    "Seasonal Influenza": {
+                        name: "Seasonal Influenza",
+                        description: "Annual protection against circulating influenza viruses",
+                        recommendedFor: "Everyone 6 months and older, especially high-risk groups",
+                        schedule: "Annual, ideally before flu season (October-November)",
+                        priority: "medium",
+                        category: "all-ages",
+                        minAge: 0.5,
+                        maxAge: 120,
+                        benefits: [
+                            "40-60% effectiveness depending on strain match",
+                            "Reduces severity if infected",
+                            "Protects vulnerable populations"
+                        ],
+                        commonSideEffects: [
+                            "Soreness at injection site (65%)",
+                            "Low-grade fever (15%)",
+                            "Muscle aches (20%)"
+                        ],
+                        rareSideEffects: [
+                            "Guillain-Barré Syndrome (1-2 per million)",
+                            "Severe allergic reaction (0.001%)"
+                        ],
+                        steps: [
+                            "Get vaccinated before flu season starts",
+                            "Choose quadrivalent vaccine for broader protection",
+                            "Avoid close contact with sick individuals post-vaccination"
+                        ]
+                    },
+
+                    "Tetanus-Diphtheria-Pertussis (Tdap/Td)": {
+                        name: "Tetanus-Diphtheria-Pertussis",
+                        description: "Protection against Tetanus, Diphtheria, and Pertussis",
+                        recommendedFor: "All adults every 10 years, pregnant women each pregnancy",
+                        schedule: "Every 10 years, or during each pregnancy (27-36 weeks)",
+                        priority: "medium",
+                        category: "adult",
+                        minAge: 7,
+                        maxAge: 120,
+                        benefits: [
+                            "95% effective against tetanus",
+                            "85% effective against pertussis",
+                            "Protects newborns through maternal vaccination"
+                        ],
+                        commonSideEffects: [
+                            "Pain and swelling at injection site (75%)",
+                            "Redness (30%)",
+                            "Fever (10%)"
+                        ],
+                        rareSideEffects: [
+                            "Severe swelling of entire arm (0.1%)",
+                            "High fever (0.5%)"
+                        ],
+                        steps: [
+                            "Update every 10 years",
+                            "Pregnant women: get during 27-36 weeks",
+                            "Clean wound properly if injured"
+                        ]
+                    },
+
+                    // PREGNANCY VACCINES
+                    "Tetanus (TT/Td) for Pregnant Women": {
+                        name: "Tetanus Vaccine (Pregnancy)",
+                        description: "Protection for mother and newborn against tetanus",
+                        recommendedFor: "All pregnant women",
+                        schedule: "Two doses during pregnancy, 4 weeks apart",
+                        priority: "high",
+                        category: "pregnancy",
+                        minAge: 15,
+                        maxAge: 45,
+                        specialCondition: "pregnancy",
+                        benefits: [
+                            "Protects mother during delivery",
+                            "Provides immunity to newborn",
+                            "Prevents neonatal tetanus"
+                        ],
+                        commonSideEffects: [
+                            "Pain at injection site (common)",
+                            "Mild fever (occasional)"
+                        ],
+                        rareSideEffects: [
+                            "Severe allergic reaction (very rare)"
+                        ],
+                        steps: [
+                            "First dose early in pregnancy",
+                            "Second dose 4 weeks later",
+                            "Booster if previously vaccinated within 3 years"
+                        ]
+                    },
+
+                    // REGION-SPECIFIC VACCINES
+                    "Japanese Encephalitis (JE)": {
+                        name: "Japanese Encephalitis (JE)",
+                        description: "Protection against Japanese Encephalitis virus",
+                        recommendedFor: "Children in endemic districts (9-12 months & 16-24 months)",
+                        schedule: "Two doses: 9-12 months and 16-24 months",
+                        priority: "medium",
+                        category: "regional",
+                        minAge: 0.75,
+                        maxAge: 2,
+                        regional: true,
+                        endemicStates: ["Assam", "Bihar", "Uttar Pradesh", "West Bengal", "Andhra Pradesh", "Tamil Nadu", "Karnataka"],
+                        benefits: [
+                            "90-98% effective",
+                            "Prevents brain inflammation",
+                            "Long-lasting protection"
+                        ],
+                        commonSideEffects: [
+                            "Pain, redness at injection site",
+                            "Mild fever",
+                            "Headache"
+                        ],
+                        rareSideEffects: [
+                            "Severe allergic reaction (rare)",
+                            "Neurological symptoms (very rare)"
+                        ],
+                        steps: [
+                            "Check if in endemic area",
+                            "Two doses required",
+                            "Monitor for 30 minutes post-vaccination"
+                        ]
+                    },
+
+                    "Pneumococcal Conjugate Vaccine (PCV)": {
+                        name: "Pneumococcal Conjugate Vaccine (PCV)",
+                        description: "Protection against pneumococcal diseases",
+                        recommendedFor: "Infants in selected states, adults 65+",
+                        schedule: "Infants: 6, 14 weeks + booster at 9-12 months; Adults: one-time",
+                        priority: "medium",
+                        category: "mixed",
+                        minAge: 1.5,
+                        maxAge: 120,
+                        regional: true,
+                        pcvStates: ["Bihar", "Himachal Pradesh", "Madhya Pradesh", "Rajasthan", "Uttar Pradesh", "Haryana"],
+                        benefits: [
+                            "75% effective against invasive pneumococcal disease",
+                            "Reduces pneumonia hospitalizations",
+                            "Protects against multiple strains"
+                        ],
+                        commonSideEffects: [
+                            "Pain, redness, swelling at injection site (50%)",
+                            "Fatigue (25%)",
+                            "Headache (20%)"
+                        ],
+                        rareSideEffects: [
+                            "High fever (1%)",
+                            "Severe allergic reaction (0.001%)"
+                        ],
+                        steps: [
+                            "Check state eligibility for infants",
+                            "Complete full schedule",
+                            "Adults 65+: one-time dose"
+                        ]
+                    },
+
+                    "Measles & Rubella (MR)": {
+                        name: "Measles & Rubella (MR)",
+                        description: "Protection against Measles and Rubella viruses",
+                        recommendedFor: "Children at 9-12 months and 16-24 months",
+                        schedule: "First dose at 9-12 months, second dose at 16-24 months",
+                        priority: "high",
+                        category: "childhood",
+                        minAge: 0.75,
+                        maxAge: 2,
+                        benefits: [
+                            "93% effective after one dose, 97% after two doses",
+                            "Prevents measles complications",
+                            "Eliminates congenital rubella syndrome"
+                        ],
+                        commonSideEffects: [
+                            "Fever (15%)",
+                            "Mild rash (5%)",
+                            "Swollen glands (rare)"
+                        ],
+                        rareSideEffects: [
+                            "Severe allergic reaction (very rare)",
+                            "Thrombocytopenia (extremely rare)"
+                        ],
+                        steps: [
+                            "First dose at completed 9 months",
+                            "Second dose at 16-24 months",
+                            "Monitor for fever and rash"
+                        ]
+                    }
+                };
+                this.init();
+            }
+
+            init() {
+                console.log('🚀 Starting Enhanced Vaccine Tracker...');
+                this.loadUserProfile();
+                this.loadUserVaccines();
+                this.setupEventListeners();
+                this.setupDefaultDates();
+                this.checkDueVaccines();
+                this.updateStats();
+                this.updateProfileCompletion();
+            }
+
+            setupEventListeners() {
+                // Get recommendations
+                document.getElementById('getRecommendations').addEventListener('click', () => this.getRecommendations());
+                
+                // Calendar
+                document.getElementById('viewCalendar').addEventListener('click', () => this.showCalendar());
+                document.getElementById('closeCalendar').addEventListener('click', () => this.hideCalendar());
+                
+                // Custom vaccine
+                document.getElementById('addCustomVaccine').addEventListener('click', () => this.showCustomVaccineModal());
+                document.getElementById('closeCustomModal').addEventListener('click', () => this.hideModal('customVaccineModal'));
+                document.getElementById('saveCustomVaccine').addEventListener('click', () => this.saveCustomVaccine());
+                document.getElementById('cancelCustomVaccine').addEventListener('click', () => this.hideModal('customVaccineModal'));
+                
+                // Reminder settings
+                document.getElementById('setReminders').addEventListener('click', () => this.showReminderSettings());
+                document.getElementById('closeReminderModal').addEventListener('click', () => this.hideModal('reminderSettingsModal'));
+                document.getElementById('saveReminderSettings').addEventListener('click', () => this.saveReminderSettings());
+                document.getElementById('testNotification').addEventListener('click', () => this.testNotification());
+                
+                // Vaccine detail modal
+                document.getElementById('closeDetailModal').addEventListener('click', () => this.hideModal('vaccineDetailModal'));
+                document.getElementById('addToSchedule').addEventListener('click', () => this.addToSchedule());
+                document.getElementById('setVaccineReminder').addEventListener('click', () => this.setVaccineReminder());
+                
+                // Tabs
+                document.querySelectorAll('.tab-btn').forEach(btn => {
+                    btn.addEventListener('click', (e) => this.switchTab(e.target));
+                });
+
+                // Notification bell
+                document.getElementById('notificationBell').addEventListener('click', () => this.showNotifications());
+
+                // Profile inputs for completion tracking
+                document.querySelectorAll('#userAge, #userGender, #userState, #userEmail, #userConditions, #userPregnancy').forEach(input => {
+                    input.addEventListener('input', () => this.updateProfileCompletion());
+                });
+            }
+
+            setupDefaultDates() {
+                const today = new Date().toISOString().split('T')[0];
+                document.getElementById('customVaccineDate').value = today;
+                document.getElementById('customVaccineDate').min = today;
+            }
+
+            // User Profile
+            loadUserProfile() {
+                const saved = localStorage.getItem('userVaccineProfile');
+                if (saved) {
+                    this.userProfile = JSON.parse(saved);
+                    document.getElementById('userAge').value = this.userProfile.age || '';
+                    document.getElementById('userGender').value = this.userProfile.gender || '';
+                    document.getElementById('userState').value = this.userProfile.state || '';
+                    document.getElementById('userEmail').value = this.userProfile.email || '';
+                    document.getElementById('userConditions').value = this.userProfile.conditions || '';
+                    document.getElementById('userPregnancy').value = this.userProfile.pregnancy || 'no';
+                }
+            }
+
+            saveUserProfile() {
+                const age = document.getElementById('userAge').value;
+                const gender = document.getElementById('userGender').value;
+                const state = document.getElementById('userState').value;
+                const email = document.getElementById('userEmail').value;
+                const conditions = document.getElementById('userConditions').value;
+                const pregnancy = document.getElementById('userPregnancy').value;
+
+                this.userProfile = { age, gender, state, email, conditions, pregnancy };
+                localStorage.setItem('userVaccineProfile', JSON.stringify(this.userProfile));
+                
+                this.showNotification('Profile saved successfully!', 'success');
+            }
+
+            updateProfileCompletion() {
+                const age = document.getElementById('userAge').value;
+                const gender = document.getElementById('userGender').value;
+                const state = document.getElementById('userState').value;
+                const email = document.getElementById('userEmail').value;
+                const conditions = document.getElementById('userConditions').value;
+                const pregnancy = document.getElementById('userPregnancy').value;
+                
+                let completion = 0;
+                const totalFields = 6;
+                const perField = 100 / totalFields;
+                
+                if (age) completion += perField;
+                if (gender) completion += perField;
+                if (state) completion += perField;
+                if (email) completion += perField;
+                if (conditions) completion += perField;
+                if (pregnancy) completion += perField;
+                
+                document.getElementById('profileCompletion').textContent = `${Math.round(completion)}%`;
+                document.getElementById('profileProgress').style.width = `${completion}%`;
+            }
+
+            // AI Recommendations
+            getRecommendations() {
+                const age = parseInt(document.getElementById('userAge').value);
+                const gender = document.getElementById('userGender').value;
+                const state = document.getElementById('userState').value;
+                const conditions = document.getElementById('userConditions').value;
+                const pregnancy = document.getElementById('userPregnancy').value;
+
+                if (!age || !gender || !state) {
+                    this.showNotification('Please enter your age, gender, and state', 'error');
+                    return;
+                }
+
+                this.saveUserProfile();
+                
+                // Show recommendations section
+                document.getElementById('recommendationsSection').style.display = 'block';
+                
+                // Generate recommendations based on profile
+                const recommendations = this.generateRecommendations(age, gender, state, conditions, pregnancy);
+                this.displayRecommendations(recommendations);
+                
+                this.showNotification('Personalized recommendations generated!', 'success');
+            }
+
+            generateRecommendations(age, gender, state, conditions = '', pregnancy = 'no') {
+                let recommendations = [];
+                const userConditions = conditions.toLowerCase();
+                const isPregnant = pregnancy !== 'no';
+                
+                // INFANCY & CHILDHOOD (0-5 years)
+                if (age === 0) {
+                    recommendations.push(
+                        "BCG (Bacillus Calmette Guerin)",
+                        "Oral Polio Vaccine (OPV-0)", 
+                        "Hepatitis B Birth Dose"
+                    );
+                }
+                
+                if (age >= 1.5 && age <= 14) { // 6 weeks to 14 weeks
+                    recommendations.push("Pentavalent (DPT-HepB-Hib)");
+                }
+                
+                if (age >= 0.75 && age <= 1) { // 9-12 months
+                    recommendations.push("Measles & Rubella (MR)");
+                    if (this.isEndemicState(state, "JE")) {
+                        recommendations.push("Japanese Encephalitis (JE)");
+                    }
+                    if (this.isPCVState(state)) {
+                        recommendations.push("Pneumococcal Conjugate Vaccine (PCV)");
+                    }
+                }
+                
+                if (age >= 1.5 && age <= 2) { // 16-24 months
+                    recommendations.push("Measles & Rubella (MR)");
+                    if (this.isEndemicState(state, "JE")) {
+                        recommendations.push("Japanese Encephalitis (JE)");
+                    }
+                }
+                
+                // ADOLESCENT & ADULT (12+ years)
+                if (age >= 12) {
+                    recommendations.push("COVID-19 Booster");
+                }
+                
+                // Annual vaccines
+                if (age >= 0.5) {
+                    recommendations.push("Seasonal Influenza");
+                }
+                
+                // Adult boosters
+                if (age >= 10) {
+                    recommendations.push("Tetanus-Diphtheria-Pertussis (Tdap/Td)");
+                }
+                
+                if (age >= 16) {
+                    recommendations.push("Tetanus-Diphtheria-Pertussis (Tdap/Td)");
+                }
+                
+                // Pregnancy-specific
+                if (isPregnant) {
+                    recommendations.push("Tetanus (TT/Td) for Pregnant Women");
+                }
+                
+                // Condition-based recommendations
+                if (userConditions.includes('diabetes') || userConditions.includes('heart') || 
+                    userConditions.includes('lung') || userConditions.includes('kidney') ||
+                    userConditions.includes('asthma') || userConditions.includes('immuno')) {
+                    recommendations.push("Pneumococcal Conjugate Vaccine (PCV)");
+                }
+                
+                if (age >= 65) {
+                    recommendations.push("Pneumococcal Conjugate Vaccine (PCV)");
+                }
+                
+                // Remove duplicates and return
+                return [...new Set(recommendations)];
+            }
+
+            // Helper methods for regional vaccines
+            isEndemicState(state, vaccineType) {
+                const endemicStates = {
+                    "JE": ["Assam", "West Bengal", "Uttar Pradesh", "Bihar", "Andhra Pradesh", "Tamil Nadu", "Karnataka"],
+                    "PCV": ["Bihar", "Himachal Pradesh", "Madhya Pradesh", "Rajasthan", "Uttar Pradesh", "Haryana"]
+                };
+                return endemicStates[vaccineType]?.includes(state) || false;
+            }
+
+            isPCVState(state) {
+                return this.isEndemicState(state, "PCV");
+            }
+
+            displayRecommendations(vaccineNames) {
+                const container = document.getElementById('recommendationsGrid');
+                
+                container.innerHTML = vaccineNames.map(name => {
+                    const vaccine = this.vaccineDatabase[name];
+                    if (!vaccine) return '';
+                    
+                    const priorityClass = `priority-${vaccine.priority}`;
+                    return `
+                        <div class="vaccine-card" onclick="vaccineTracker.showVaccineDetails('${name}')">
+                            <div class="vaccine-card-header">
+                                <div class="vaccine-icon">
+                                    <i class="fas fa-syringe"></i>
+                                </div>
+                                <div>
+                                    <div class="vaccine-title">${vaccine.name}</div>
+                                    <div class="vaccine-meta">
+                                        <span>${vaccine.category}</span>
+                                        <span>${vaccine.schedule}</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="vaccine-priority ${priorityClass}">${vaccine.priority.toUpperCase()} PRIORITY</div>
+                            <div class="vaccine-description">${vaccine.description}</div>
+                        </div>
+                    `;
+                }).join('');
+            }
+
+            // Vaccine Details
+            showVaccineDetails(vaccineName) {
+                const vaccine = this.vaccineDatabase[vaccineName];
+                if (!vaccine) return;
+
+                // Populate modal
+                document.getElementById('detailVaccineName').textContent = vaccine.name;
+                document.getElementById('detailDescription').textContent = vaccine.description;
+                document.getElementById('detailRecommendedFor').textContent = vaccine.recommendedFor;
+                document.getElementById('detailSchedule').textContent = vaccine.schedule;
+                document.getElementById('detailPriority').textContent = vaccine.priority.charAt(0).toUpperCase() + vaccine.priority.slice(1);
+                
+                // Benefits
+                document.getElementById('detailBenefits').innerHTML = 
+                    vaccine.benefits.map(benefit => `<div class="benefit-item">${benefit}</div>`).join('');
+                
+                // Side effects
+                document.getElementById('commonSideEffects').innerHTML = 
+                    vaccine.commonSideEffects.map(effect => `<div class="effect-item">${effect}</div>`).join('');
+                document.getElementById('rareSideEffects').innerHTML = 
+                    vaccine.rareSideEffects.map(effect => `<div class="effect-item">${effect}</div>`).join('');
+                
+                // Steps
+                document.getElementById('detailSteps').innerHTML = 
+                    vaccine.steps.map((step, index) => `<div class="step-item">${index + 1}. ${step}</div>`).join('');
+
+                this.showModal('vaccineDetailModal');
+                this.currentVaccine = vaccine;
+            }
+
+            addToSchedule() {
+                if (!this.currentVaccine) return;
+
+                const vaccine = {
+                    id: Date.now().toString(),
+                    name: this.currentVaccine.name,
+                    date: this.getNextAvailableDate(),
+                    status: 'upcoming',
+                    type: 'recommended',
+                    priority: this.currentVaccine.priority,
+                    createdAt: new Date().toISOString()
+                };
+
+                this.userVaccines.push(vaccine);
+                this.saveUserVaccines();
+                this.displayVaccines();
+                this.updateStats();
+                this.hideModal('vaccineDetailModal');
+                
+                this.showNotification(`${vaccine.name} added to your schedule!`, 'success');
+            }
+
+            getNextAvailableDate() {
+                const today = new Date();
+                const nextWeek = new Date(today.getTime() + 7 * 24 * 60 * 60 * 1000);
+                return nextWeek.toISOString().split('T')[0];
+            }
+
+            setVaccineReminder() {
+                if (!this.currentVaccine) return;
+
+                // Set email reminder
+                if (this.userProfile.email) {
+                    this.sendEmailReminder(this.currentVaccine.name);
+                }
+                
+                // Set browser notification
+                this.scheduleBrowserNotification(this.currentVaccine.name);
+                
+                this.showNotification(`Reminder set for ${this.currentVaccine.name}`, 'success');
+            }
+
+            sendEmailReminder(vaccineName) {
+                // In a real app, integrate with EmailJS or similar service
+                console.log(`📧 Email reminder would be sent for: ${vaccineName}`);
+                console.log(`To: ${this.userProfile.email}`);
+                
+                // For demo purposes, we'll simulate sending an email
+                this.showNotification(`Email reminder sent to ${this.userProfile.email} for ${vaccineName}`, 'success');
+            }
+
+            scheduleBrowserNotification(vaccineName) {
+                if ('Notification' in window && Notification.permission === 'granted') {
+                    const reminderTime = new Date(Date.now() + 24 * 60 * 60 * 1000); // 24 hours from now
+                    
+                    setTimeout(() => {
+                        new Notification('Vaccine Reminder', {
+                            body: `Don't forget your ${vaccineName} vaccination!`,
+                            icon: '/icon.png'
+                        });
+                    }, 24 * 60 * 60 * 1000);
+                }
+            }
+
+            // Custom Vaccine Management
+            showCustomVaccineModal() {
+                this.showModal('customVaccineModal');
+            }
+
+            saveCustomVaccine() {
+                const name = document.getElementById('customVaccineName').value;
+                const date = document.getElementById('customVaccineDate').value;
+                const type = document.getElementById('customVaccineType').value;
+                const priority = document.getElementById('customVaccinePriority').value;
+                const notes = document.getElementById('customVaccineNotes').value;
+
+                if (!name || !date) {
+                    this.showNotification('Please enter vaccine name and date', 'error');
+                    return;
+                }
+
+                const vaccine = {
+                    id: Date.now().toString(),
+                    name: name,
+                    date: date,
+                    status: 'upcoming',
+                    type: 'custom',
+                    priority: priority,
+                    notes: notes,
+                    createdAt: new Date().toISOString()
+                };
+
+                this.userVaccines.push(vaccine);
+                this.saveUserVaccines();
+                this.displayVaccines();
+                this.updateStats();
+                this.hideModal('customVaccineModal');
+                
+                // Reset form
+                document.getElementById('customVaccineName').value = '';
+                document.getElementById('customVaccineNotes').value = '';
+                
+                this.showNotification(`${name} added to your schedule!`, 'success');
+            }
+
+            // Vaccine Management
+            loadUserVaccines() {
+                const saved = localStorage.getItem('userVaccines');
+                if (saved) {
+                    this.userVaccines = JSON.parse(saved);
+                }
+                this.displayVaccines();
+            }
+
+            displayVaccines() {
+                const container = document.getElementById('vaccineList');
+                const emptyState = document.getElementById('emptyState');
+
+                if (this.userVaccines.length === 0) {
+                    container.innerHTML = '';
+                    emptyState.style.display = 'block';
+                    return;
+                }
+
+                emptyState.style.display = 'none';
+
+                const activeTab = document.querySelector('.tab-btn.active').getAttribute('data-tab');
+                let filteredVaccines = this.userVaccines;
+
+                if (activeTab === 'upcoming') {
+                    filteredVaccines = this.userVaccines.filter(v => v.status === 'upcoming' && this.getVaccineStatus(v) === 'upcoming');
+                } else if (activeTab === 'completed') {
+                    filteredVaccines = this.userVaccines.filter(v => v.status === 'completed');
+                } else if (activeTab === 'due') {
+                    filteredVaccines = this.getDueThisYearVaccines();
+                } else if (activeTab === 'overdue') {
+                    filteredVaccines = this.userVaccines.filter(v => this.getVaccineStatus(v) === 'overdue');
+                }
+
+                container.innerHTML = filteredVaccines.map(vaccine => {
+                    const status = this.getVaccineStatus(vaccine);
+                    const statusText = status === 'due' ? 'Due Now' : 
+                                     status === 'overdue' ? 'Overdue' :
+                                     status === 'upcoming' ? 'Upcoming' : 'Completed';
+
+                    return `
+                        <div class="vaccine-item">
+                            <div class="vaccine-info">
+                                <h4>${vaccine.name} ${vaccine.type === 'custom' ? '<i class="fas fa-user-edit" style="color: var(--vibrant-teal); font-size: 0.8rem;"></i>' : ''}</h4>
+                                <div class="vaccine-details">
+                                    <span>Date: ${new Date(vaccine.date).toLocaleDateString()}</span>
+                                    <span>Priority: ${vaccine.priority.charAt(0).toUpperCase() + vaccine.priority.slice(1)}</span>
+                                    ${vaccine.notes ? `<span>Notes: ${vaccine.notes}</span>` : ''}
+                                </div>
+                            </div>
+                            <div class="vaccine-status status-${status}">
+                                ${statusText}
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+            }
+
+            getVaccineStatus(vaccine) {
+                if (vaccine.status === 'completed') return 'completed';
+                
+                const today = new Date();
+                const vaccineDate = new Date(vaccine.date);
+                const timeDiff = vaccineDate.getTime() - today.getTime();
+                const daysDiff = timeDiff / (1000 * 3600 * 24);
+
+                if (daysDiff < -7) return 'overdue';
+                if (daysDiff < 0) return 'due';
+                return 'upcoming';
+            }
+
+            getDueThisYearVaccines() {
+                const currentYear = new Date().getFullYear();
+                return this.userVaccines.filter(vaccine => {
+                    const vaccineYear = new Date(vaccine.date).getFullYear();
+                    return vaccineYear === currentYear && vaccine.status !== 'completed';
+                });
+            }
+
+            // Stats
+            updateStats() {
+                const total = this.userVaccines.length;
+                const completed = this.userVaccines.filter(v => v.status === 'completed').length;
+                const upcoming = this.userVaccines.filter(v => v.status === 'upcoming' && this.getVaccineStatus(v) === 'upcoming').length;
+                const due = this.userVaccines.filter(v => this.getVaccineStatus(v) === 'due').length;
+
+                document.getElementById('totalVaccines').textContent = total;
+                document.getElementById('completedVaccines').textContent = completed;
+                document.getElementById('upcomingVaccines').textContent = upcoming;
+                document.getElementById('dueVaccines').textContent = due;
+
+                // Update notification count
+                document.getElementById('notificationCount').textContent = due;
+            }
+
+            // Calendar
+            showCalendar() {
+                document.getElementById('calendarSection').style.display = 'block';
+                this.generateCalendar();
+            }
+
+            hideCalendar() {
+                document.getElementById('calendarSection').style.display = 'none';
+            }
+
+            generateCalendar() {
+                const calendar = document.getElementById('vaccineCalendar');
+                const today = new Date();
+                const currentMonth = today.getMonth();
+                const currentYear = today.getFullYear();
+                
+                // Simple calendar implementation
+                const monthNames = ["January", "February", "March", "April", "May", "June",
+                    "July", "August", "September", "October", "November", "December"];
+                
+                let calendarHTML = `
+                    <div class="calendar-header">
+                        <h3>${monthNames[currentMonth]} ${currentYear}</h3>
+                    </div>
+                    <div class="calendar-grid">
+                `;
+
+                // Add day headers
+                const dayNames = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+                dayNames.forEach(day => {
+                    calendarHTML += `<div class="calendar-day header">${day}</div>`;
+                });
+
+                // Add calendar days
+                const firstDay = new Date(currentYear, currentMonth, 1).getDay();
+                const daysInMonth = new Date(currentYear, currentMonth + 1, 0).getDate();
+
+                // Empty cells before first day
+                for (let i = 0; i < firstDay; i++) {
+                    calendarHTML += `<div class="calendar-day empty"></div>`;
+                }
+
+                // Calendar days
+                for (let day = 1; day <= daysInMonth; day++) {
+                    const dateStr = `${currentYear}-${String(currentMonth + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+                    const hasVaccine = this.userVaccines.some(v => v.date === dateStr);
+                    const vaccineClass = hasVaccine ? 'has-vaccine' : '';
+                    
+                    calendarHTML += `
+                        <div class="calendar-day ${vaccineClass}">
+                            <span>${day}</span>
+                        </div>
+                    `;
+                }
+
+                calendarHTML += '</div>';
+                calendar.innerHTML = calendarHTML;
+            }
+
+            // Reminder Settings
+            showReminderSettings() {
+                this.showModal('reminderSettingsModal');
+            }
+
+            saveReminderSettings() {
+                const emailReminders = document.getElementById('emailReminders').checked;
+                const browserReminders = document.getElementById('browserReminders').checked;
+                
+                localStorage.setItem('reminderSettings', JSON.stringify({
+                    emailReminders,
+                    browserReminders
+                }));
+                
+                this.hideModal('reminderSettingsModal');
+                this.showNotification('Reminder settings saved!', 'success');
+            }
+
+            testNotification() {
+                if (this.userProfile.email) {
+                    this.sendEmailReminder('Test Vaccine');
+                }
+                
+                if ('Notification' in window) {
+                    if (Notification.permission === 'granted') {
+                        new Notification('Test Notification', {
+                            body: 'This is a test notification from Ayushbiotics Vaccine Tracker',
+                            icon: '/icon.png'
+                        });
+                    } else if (Notification.permission !== 'denied') {
+                        Notification.requestPermission().then(permission => {
+                            if (permission === 'granted') {
+                                new Notification('Test Notification', {
+                                    body: 'This is a test notification from Ayushbiotics Vaccine Tracker',
+                                    icon: '/icon.png'
+                                });
+                            }
+                        });
+                    }
+                }
+                
+                this.showNotification('Test notification sent!', 'success');
+            }
+
+            // Utility Methods
+            showModal(modalId) {
+                document.getElementById(modalId).classList.add('active');
+            }
+
+            hideModal(modalId) {
+                document.getElementById(modalId).classList.remove('active');
+            }
+
+            switchTab(clickedTab) {
+                document.querySelectorAll('.tab-btn').forEach(tab => tab.classList.remove('active'));
+                clickedTab.classList.add('active');
+                this.displayVaccines();
+            }
+
+            showNotification(message, type = 'info') {
+                // Create a simple notification
+                const notification = document.createElement('div');
+                notification.className = `notification ${type}`;
+                notification.innerHTML = `
+                    <div class="notification-content">
+                        <span>${message}</span>
+                    </div>
+                `;
+
+                document.body.appendChild(notification);
+
+                // Auto-remove after 5 seconds
+                setTimeout(() => {
+                    if (notification.parentElement) {
+                        notification.remove();
+                    }
+                }, 5000);
+            }
+
+            checkDueVaccines() {
+                const dueVaccines = this.userVaccines.filter(v => this.getVaccineStatus(v) === 'due');
+                if (dueVaccines.length > 0) {
+                    this.showNotification(`${dueVaccines.length} vaccine(s) are due!`, 'warning');
+                }
+            }
+
+            saveUserVaccines() {
+                localStorage.setItem('userVaccines', JSON.stringify(this.userVaccines));
+            }
+
+            showNotifications() {
+                // Simple notification display
+                const dueCount = this.userVaccines.filter(v => this.getVaccineStatus(v) === 'due').length;
+                const overdueCount = this.userVaccines.filter(v => this.getVaccineStatus(v) === 'overdue').length;
+                
+                if (overdueCount > 0) {
+                    this.showNotification(`You have ${overdueCount} vaccine(s) overdue and ${dueCount} due soon!`, 'warning');
+                } else if (dueCount > 0) {
+                    this.showNotification(`You have ${dueCount} vaccine(s) due for administration`, 'warning');
+                } else {
+                    this.showNotification('You\'re all caught up with your vaccines!', 'success');
+                }
+            }
+        }
+
+        // Initialize the vaccine tracker
+        const vaccineTracker = new VaccineTracker();
+
+        // Request notification permission on load
+        if ('Notification' in window) {
+            Notification.requestPermission();
+        }
+    </script>
+</body>
+</html><!DOCTYPE html>
